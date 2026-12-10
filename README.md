@@ -1,0 +1,209 @@
+<p align="center"><img src="imagenes/logo.png" width="160" alt="Logo de HE Video"></p>
+
+<h1 align="center">HE Video — Manual de uso</h1>
+
+<p align="center">Editor de video y audio de escritorio para Windows · versión 0.2</p>
+
+---
+
+HE Video es un editor de video y audio propio. Se organiza como los editores profesionales (Premiere, DaVinci, CapCut): **biblioteca de medios**, **vista previa**, **panel de propiedades** y **línea de tiempo con varias pistas**. Exporta video **MP4** o audio **MP3, WAV o M4A**.
+
+![Interfaz de HE Video](imagenes/interfaz.png)
+
+## Contenido
+
+1. [Instalación](#1-instalación)
+2. [La pantalla de trabajo](#2-la-pantalla-de-trabajo)
+3. [Importar y añadir medios](#3-importar-y-añadir-medios)
+4. [Pistas](#4-pistas)
+5. [Editar clips](#5-editar-clips)
+6. [Audio](#6-audio)
+7. [Transformar: posición, escala y opacidad](#7-transformar-posición-escala-y-opacidad)
+8. [Máscaras](#8-máscaras)
+9. [Lienzo del proyecto](#9-lienzo-del-proyecto)
+10. [Exportar](#10-exportar)
+11. [Guardar y abrir proyectos](#11-guardar-y-abrir-proyectos)
+12. [Atajos de teclado](#12-atajos-de-teclado)
+13. [Solución de problemas](#13-solución-de-problemas)
+14. [Historial de versiones](#14-historial-de-versiones)
+
+---
+
+## 1. Instalación
+
+**Requisitos:** Windows 10 u 11, Python 3.10 o superior y FFmpeg.
+
+1. Instala Python desde <https://www.python.org/downloads/>. En el instalador marca **«Add python.exe to PATH»**.
+2. Abre la carpeta del programa (`C:\APPS CLAUDE\EditorVideo`) y haz doble clic en **`instalar.bat`**. Este archivo:
+   - instala las librerías que usa el programa (PySide6 y numpy);
+   - busca FFmpeg en `C:\ffmpeg` y, si no lo encuentra, lo instala con *winget*;
+   - crea el acceso directo **HE Video** en el escritorio y en el menú Inicio.
+3. Abre el programa desde el ícono **HE Video** del escritorio.
+
+> Si en algún momento borras el acceso directo, vuelve a crearlo con `crear_acceso_directo.bat`.
+
+## 2. La pantalla de trabajo
+
+| Zona | Para qué sirve |
+|---|---|
+| **Biblioteca de medios** (izquierda) | Archivos importados al proyecto y elección de la pista destino. |
+| **Vista previa** (centro) | Muestra el resultado combinando todas las pistas. Debajo están los controles de reproducción, el formato del lienzo y el tiempo. |
+| **Propiedades del clip** (derecha) | Tres pestañas, **Clip**, **Transformar** y **Máscara**, para el clip seleccionado. |
+| **Línea de tiempo** (abajo) | Pistas de video y de audio con sus clips, la regla de tiempo y el cabezal (línea roja). |
+
+## 3. Importar y añadir medios
+
+- **Importar:** botón *➕ Importar archivos…* (Ctrl+I) o arrastra archivos desde el Explorador a la ventana.
+  Formatos de video: MP4, MOV, MKV, AVI, WEBM, M4V, WMV, MTS. Formatos de audio: MP3, WAV, M4A, AAC, OGG, FLAC, WMA, OPUS.
+- **Elegir la pista destino:** usa la lista *Pista destino* que está debajo de la biblioteca.
+- **Añadir:**
+  - *Añadir al final de la pista* (o doble clic sobre el archivo): coloca el clip después del último clip de esa pista.
+  - *Añadir en el cabezal*: coloca el clip donde está la línea roja. Es lo indicado para música, narración y superposiciones.
+- Un archivo que solo tiene audio no se puede poner en una pista de video; el programa lo envía a una pista de audio.
+- Si pones un video en una pista de audio, se usa solo su sonido.
+
+## 4. Pistas
+
+- **Añadir pistas:** botones *+ Pista de video* y *+ Pista de audio* encima de la línea de tiempo, o el menú **Pistas**.
+- **Capas de video:** las pistas de video se apilan. **«Video 2» se ve encima de «Video 1»**, «Video 3» encima de las dos, y así sucesivamente. En la línea de tiempo la capa más alta aparece arriba.
+- **Botones de cada pista** (en el encabezado):
+  - 👁 / 🚫: muestra u oculta la imagen de una pista de video (no se exporta mientras esté oculta).
+  - 🔊 / 🔇: activa o silencia el sonido de la pista.
+- **Clic derecho sobre el nombre de una pista** abre más opciones: subir o bajar la capa (cambia qué se ve encima), añadir otra pista y eliminar la pista.
+- Todas las pistas de audio se mezclan al exportar.
+
+## 5. Editar clips
+
+| Acción | Cómo |
+|---|---|
+| Seleccionar | Clic sobre el clip (queda con borde amarillo). |
+| Mover en el tiempo | Arrastra el clip. Se pega (imán) al cabezal y a los bordes de otros clips. |
+| Pasar a otra pista | Arrastra el clip hacia arriba o hacia abajo hasta una pista del mismo tipo. |
+| Recortar | Arrastra el borde izquierdo o derecho del clip (el cursor cambia a ↔), o usa *Entrada / Salida* en la pestaña **Clip**. |
+| Recortar en el cabezal | Ubica la línea roja y pulsa *Entrada = cabezal* o *Salida = cabezal*. |
+| Dividir | Ubica el cabezal y pulsa **S** (o *✂ Dividir*). |
+| Eliminar | **Supr**. Deja el espacio vacío. |
+| Eliminar y cerrar hueco | **Shift+Supr**. Corre hacia la izquierda los clips siguientes de esa pista. |
+| Duplicar | **Ctrl+D**. La copia se coloca al final de la misma pista. |
+| Deshacer / rehacer | **Ctrl+Z / Ctrl+Y** (hasta 100 pasos). |
+
+En la pestaña **Clip** también puedes escribir la *Posición en la línea* exacta, en segundos.
+
+**Fundidos:** *Fundido de entrada* y *Fundido de salida* (en segundos). En un clip de video la imagen aparece o desaparece gradualmente y el sonido sube o baja; en un clip de audio solo cambia el sonido. En la línea de tiempo se ven como líneas diagonales sobre el clip.
+
+## 6. Audio
+
+- Cada clip muestra su **forma de onda**.
+- **Volumen** de 0 a 200 % por clip (pestaña **Clip**). La vista previa llega hasta 100 %; el refuerzo por encima de 100 % se aplica al exportar.
+- *🔇 Silenciar* apaga el sonido de un clip; el botón 🔇 de la pista silencia la pista completa.
+- Para quitar el sonido original de un video y dejar solo música, silencia ese clip y pon la música en una pista de audio.
+
+## 7. Transformar: posición, escala y opacidad
+
+En la pestaña **Transformar** de un clip de video:
+
+- **Escala:** 100 % llena el lienzo; 50 % ocupa la mitad.
+- **Posición horizontal / vertical:** desplazamiento del centro, en % del lienzo (0 = centrado).
+- **Opacidad:** 100 % es opaco; los valores menores dejan ver las capas de abajo.
+- Botones rápidos: *Restablecer*, *↖ PiP* y *PiP ↘* (recuadro pequeño en una esquina, tipo «imagen en imagen»).
+- **Arrastra el clip directamente en la vista previa** para moverlo. El clip seleccionado se marca con un recuadro punteado.
+
+En la línea de tiempo, el símbolo **⤢** indica que el clip está transformado.
+
+## 8. Máscaras
+
+Una máscara decide **qué parte del clip se ve**. Se configura en la pestaña **Máscara**; el símbolo **◐** en la línea de tiempo indica que el clip tiene una máscara.
+
+### Máscara de forma
+
+- **Forma:** *Rectángulo* o *Elipse / círculo*.
+- **Centro horizontal / vertical, ancho y alto:** en % del clip (50 % y 50 % es el centro).
+- **Borde suave:** difumina el contorno.
+- **Invertir:** oculta el interior de la forma en lugar del exterior.
+
+### Máscara de color (croma / pantalla verde)
+
+- Activa *Quitar color de fondo* y elige el **color a quitar** (verde por defecto).
+- **Tolerancia:** cuánto se parece un color al elegido para que se vuelva transparente. Súbela si quedan restos del fondo.
+- **Suavidad del borde:** transición entre lo que se quita y lo que queda.
+
+### Ejemplos
+
+- **Tu cámara en un círculo sobre la clase:** pon la grabación de la clase en *Video 1* y tu cámara en *Video 2*. En *Video 2* usa *Máscara → Elipse* (ancho y alto parecidos) y luego *Transformar → PiP ↘*.
+- **Avatar o presentador con fondo verde:** pon el clip en *Video 2* y activa el croma. Si el fondo verde no llena el cuadro, combínalo con una máscara de rectángulo para recortar los bordes.
+- **Resaltar una zona (efecto reflector):** duplica el clip y pon la copia en *Video 2*, exactamente en la misma posición de la línea de tiempo. A la copia ponle una máscara de elipse sobre la zona que quieres destacar, con borde suave. Al clip de *Video 1* bájale la *Opacidad* a un 40 %. El resto de la imagen se oscurece y la zona queda iluminada.
+- **Tapar una zona en negro:** pon una máscara de rectángulo sobre la zona y marca *Invertir*; esa parte del clip desaparece y queda el negro de fondo.
+
+## 9. Lienzo del proyecto
+
+La lista **Lienzo** (debajo de la vista previa) define la forma del video:
+
+- 16:9 horizontal (1920×1080): YouTube y clases.
+- 9:16 vertical (1080×1920): Shorts, Reels y TikTok.
+- 1:1 cuadrado (1080×1080).
+- 4:3 (1440×1080).
+
+Los videos que no tienen la misma forma del lienzo se ajustan sin deformarse y el espacio sobrante queda en negro (o deja ver las capas de abajo).
+
+## 10. Exportar
+
+Menú **Archivo → Exportar…** (Ctrl+E):
+
+- **Formato:** *Video MP4* (H.264 + AAC), *Audio MP3*, *Audio WAV* (sin pérdida) o *Audio M4A*.
+- **Resolución:** igual que el lienzo, 1080p, 720p, 480p, vertical o cuadrado.
+- **Cuadros por segundo:** 24, 25, 30 o 60.
+- **Calidad:** Alta, Media o Liviana (archivo pequeño).
+
+Una barra muestra el avance y puedes cancelar la exportación en cualquier momento. Al terminar, el botón *Abrir carpeta* lleva al archivo.
+
+## 11. Guardar y abrir proyectos
+
+- **Ctrl+S** guarda el proyecto como archivo `.vproj`. Este archivo guarda la edición, **no copia los videos**: guarda la ruta de cada archivo.
+- Si mueves o renombras los videos originales, el programa avisará al abrir el proyecto.
+- Puedes abrir un proyecto arrastrando el archivo `.vproj` a la ventana.
+- Los proyectos de la versión 0.1 se abren sin problema: se convierten a una pista *Video 1* y una pista *Audio 1*.
+
+## 12. Atajos de teclado
+
+| Tecla | Acción |
+|---|---|
+| Barra espaciadora | Reproducir / pausar |
+| ← / → | Retroceder / avanzar un cuadro |
+| Inicio / Fin | Ir al inicio / al final |
+| S | Dividir en el cabezal |
+| Supr | Eliminar clip |
+| Shift+Supr | Eliminar y cerrar hueco |
+| Ctrl+D | Duplicar clip |
+| Ctrl+Z / Ctrl+Y | Deshacer / rehacer |
+| Ctrl+I | Importar |
+| Ctrl+S / Ctrl+Shift+S | Guardar / guardar como |
+| Ctrl+O | Abrir proyecto |
+| Ctrl+E | Exportar |
+| Ctrl + rueda del ratón | Zoom en la línea de tiempo |
+| F1 | Abrir este manual |
+
+## 13. Solución de problemas
+
+| Problema | Solución |
+|---|---|
+| *«Falta FFmpeg»* | Verifica que exista `C:\ffmpeg\bin\ffmpeg.exe`, o ejecuta `instalar.bat`. |
+| `instalar.bat` dice que falló PySide6 | Abre una ventana de comandos y escribe `py -m pip install PySide6 numpy`. |
+| El ícono del escritorio no abre nada | Ejecuta `iniciar.bat` para ver el mensaje de error y vuelve a crear el acceso directo con `crear_acceso_directo.bat`. |
+| La vista previa va lenta con muchas capas | Es normal con 3 o más videos a la vez; la exportación no se ve afectada. Oculta temporalmente (👁) las pistas que no estés revisando. |
+| El croma deja bordes verdes | Sube la *Tolerancia* poco a poco y luego la *Suavidad del borde*. |
+
+## 14. Historial de versiones
+
+### 0.2 — 10 de diciembre de 2026
+- Ícono propio y acceso directo en el escritorio y el menú Inicio.
+- **Pistas ilimitadas** de video (en capas) y de audio; ocultar, silenciar, reordenar y eliminar pistas.
+- Clips con posición libre: se arrastran en el tiempo y entre pistas, con imán.
+- Recorte arrastrando los bordes del clip.
+- **Transformar:** escala, posición, opacidad y recuadro tipo PiP; arrastre en la vista previa.
+- **Máscaras:** rectángulo y elipse con borde suave e inversión; croma (pantalla verde).
+- Vista previa que combina todas las capas, con fundidos y máscaras.
+- Formatos de lienzo: 16:9, 9:16, 1:1 y 4:3.
+- *Eliminar y cerrar hueco* (Shift+Supr).
+
+### 0.1 — 10 de diciembre de 2026
+- Primera versión: una pista de video y una de audio; dividir, recortar, volumen y fundidos; exportación a MP4, MP3, WAV y M4A; deshacer y rehacer; proyectos `.vproj`.
