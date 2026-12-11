@@ -2,7 +2,7 @@
 
 <h1 align="center">HE Video — Manual de uso</h1>
 
-<p align="center">Editor de video y audio de escritorio para Windows · versión 0.2</p>
+<p align="center">Editor de video y audio de escritorio para Windows · versión 0.3</p>
 
 ---
 
@@ -48,7 +48,7 @@ HE Video es un editor de video y audio propio. Se organiza como los editores pro
 |---|---|
 | **Biblioteca de medios** (izquierda) | Archivos importados al proyecto y elección de la pista destino. |
 | **Vista previa** (centro) | Muestra el resultado combinando todas las pistas. Debajo están los controles de reproducción, el formato del lienzo y el tiempo. |
-| **Propiedades del clip** (derecha) | Tres pestañas, **Clip**, **Transformar** y **Máscara**, para el clip seleccionado. |
+| **Propiedades del clip** (derecha) | Cuatro pestañas, **Clip**, **Audio**, **Transformar** y **Máscara**, para el clip seleccionado. |
 | **Línea de tiempo** (abajo) | Pistas de video y de audio con sus clips, la regla de tiempo y el cabezal (línea roja). |
 
 ## 3. Importar y añadir medios
@@ -97,6 +97,24 @@ En la pestaña **Clip** también puedes escribir la *Posición en la línea* exa
 - **Volumen** de 0 a 200 % por clip (pestaña **Clip**). La vista previa llega hasta 100 %; el refuerzo por encima de 100 % se aplica al exportar.
 - *🔇 Silenciar* apaga el sonido de un clip; el botón 🔇 de la pista silencia la pista completa.
 - Para quitar el sonido original de un video y dejar solo música, silencia ese clip y pon la música en una pista de audio.
+
+### Efectos de audio (pestaña Audio)
+
+Funcionan en cualquier clip con sonido, tanto en las pistas de audio como en el sonido de los videos. En la línea de tiempo, el símbolo **♫fx** indica que el clip tiene efectos.
+
+| Efecto | Qué hace | Cuándo usarlo |
+|---|---|---|
+| **Reducción de ruido** (0–100 %) | Mide automáticamente el ruido de fondo del clip y lo baja, sobre todo en las pausas entre frases. | Ventilador, nevera, zumbido eléctrico, soplido del micrófono. Empieza en 40–60 %. |
+| **Filtro de voz** | Corta los graves profundos (golpes, retumbe) y el siseo muy agudo. | Grabaciones de voz y clases. |
+| **Suavizar eses silbantes** | Baja las «s» y «ch» demasiado fuertes. | Micrófonos de solapa o voces muy brillantes. |
+| **Compresor** | Acerca el volumen de las partes fuertes y las suaves. | Cuando a veces hablas cerca del micrófono y a veces lejos. |
+| **Ecualizador** (graves, medios, agudos; ±12 dB) | Da más cuerpo (graves), más claridad a la voz (medios) o más brillo (agudos). | Ajustes finos; con ±3 dB suele bastar. |
+
+- La reproducción normal suena **sin** efectos. Para oír el resultado, ubica el cabezal y pulsa **🎧 Escuchar 10 s con efectos**.
+- *Quitar todos los efectos* deja el clip como estaba.
+- Los efectos se aplican al exportar.
+- Con una reducción de ruido muy alta, el final de algunas palabras puede sonar cortado. Si pasa, bájala.
+- **Orden sugerido para una clase grabada:** filtro de voz → reducción de ruido 50 % → compresor → al exportar, *Normalizar el volumen final*.
 
 ## 7. Transformar: posición, escala y opacidad
 
@@ -153,6 +171,7 @@ Menú **Archivo → Exportar…** (Ctrl+E):
 - **Resolución:** igual que el lienzo, 1080p, 720p, 480p, vertical o cuadrado.
 - **Cuadros por segundo:** 24, 25, 30 o 60.
 - **Calidad:** Alta, Media o Liviana (archivo pequeño).
+- **Normalizar el volumen final:** deja toda la mezcla en −16 LUFS, el volumen estándar para internet. Así tus videos suenan igual de fuertes entre sí, sin que tengas que subir o bajar el volumen a mano.
 
 Una barra muestra el avance y puedes cancelar la exportación en cualquier momento. Al terminar, el botón *Abrir carpeta* lleva al archivo.
 
@@ -190,9 +209,16 @@ Una barra muestra el avance y puedes cancelar la exportación en cualquier momen
 | `instalar.bat` dice que falló PySide6 | Abre una ventana de comandos y escribe `py -m pip install PySide6 numpy`. |
 | El ícono del escritorio no abre nada | Ejecuta `iniciar.bat` para ver el mensaje de error y vuelve a crear el acceso directo con `crear_acceso_directo.bat`. |
 | La vista previa va lenta con muchas capas | Es normal con 3 o más videos a la vez; la exportación no se ve afectada. Oculta temporalmente (👁) las pistas que no estés revisando. |
+| La voz suena «cortada» al final de las frases | Baja la *Reducción de ruido* o desactiva el compresor. |
 | El croma deja bordes verdes | Sube la *Tolerancia* poco a poco y luego la *Suavidad del borde*. |
 
 ## 14. Historial de versiones
+
+### 0.3 — 10 de diciembre de 2026
+- Nueva pestaña **Audio**: reducción de ruido adaptativa, filtro de voz, suavizado de eses, compresor y ecualizador de tres bandas.
+- Botón **Escuchar 10 s con efectos**.
+- Opción **Normalizar el volumen final** (−16 LUFS) al exportar.
+- Marca ♫fx en la línea de tiempo para los clips con efectos.
 
 ### 0.2 — 10 de diciembre de 2026
 - Ícono propio y acceso directo en el escritorio y el menú Inicio.
