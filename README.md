@@ -6,6 +6,12 @@
 
 ---
 
+<p align="center"><a href="https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.3.zip"><b>⬇ Descargar HE Video 0.3 para Windows (.zip)</b></a></p>
+
+<p align="center">Gratis · Windows 10 u 11 · requiere Python 3.10 o superior · ver <a href="#1-instalación">instalación</a></p>
+
+---
+
 HE Video es un editor de video y audio propio. Se organiza como los editores profesionales (Premiere, DaVinci, CapCut): **biblioteca de medios**, **vista previa**, **panel de propiedades** y **línea de tiempo con varias pistas**. Exporta video **MP4** o audio **MP3, WAV o M4A**.
 
 ![Interfaz de HE Video](imagenes/interfaz.png)
@@ -31,16 +37,24 @@ HE Video es un editor de video y audio propio. Se organiza como los editores pro
 
 ## 1. Instalación
 
-**Requisitos:** Windows 10 u 11, Python 3.10 o superior y FFmpeg.
+Estos pasos sirven para cualquier persona que quiera instalar HE Video en su propio computador.
 
-1. Instala Python desde <https://www.python.org/downloads/>. En el instalador marca **«Add python.exe to PATH»**.
-2. Abre la carpeta del programa (`C:\APPS CLAUDE\EditorVideo`) y haz doble clic en **`instalar.bat`**. Este archivo:
-   - instala las librerías que usa el programa (PySide6 y numpy);
-   - busca FFmpeg en `C:\ffmpeg` y, si no lo encuentra, lo instala con *winget*;
-   - crea el acceso directo **HE Video** en el escritorio y en el menú Inicio.
-3. Abre el programa desde el ícono **HE Video** del escritorio.
+**Requisitos**
+- Windows 10 u 11.
+- **Python 3.10 o superior**: descárgalo de <https://www.python.org/downloads/> y, en el instalador, marca la casilla **«Add python.exe to PATH»**.
+- **FFmpeg** (lo instala `instalar.bat` automáticamente; también sirve si ya existe en `C:\ffmpeg`).
+- Conexión a internet durante la instalación.
 
-> Si en algún momento borras el acceso directo, vuelve a crearlo con `crear_acceso_directo.bat`.
+**Pasos**
+1. **Descarga** el archivo [HE-Video-0.3.zip](https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.3.zip).
+2. **Desbloquéalo** antes de descomprimirlo: clic derecho sobre el archivo → *Propiedades* → marca **«Desbloquear»** → *Aceptar*. Así Windows no bloqueará los archivos del programa.
+3. **Descomprímelo** en una carpeta fija, por ejemplo `C:\Programas` o `Documentos` (no lo dejes dentro del .zip). Queda la carpeta **`EditorVideo`**.
+4. Entra en esa carpeta y haz doble clic en **`instalar.bat`**. Este archivo instala las librerías que necesita el programa, revisa FFmpeg y crea el acceso directo **HE Video** en el escritorio y en el menú Inicio. Si Windows muestra «Windows protegió su PC», pulsa *Más información* → *Ejecutar de todas formas*.
+5. Abre el programa desde el ícono del escritorio.
+
+**Actualizar a una versión nueva:** descarga el .zip nuevo y descomprímelo **encima** de la carpeta anterior, reemplazando los archivos. Tus proyectos no se pierden, porque están guardados donde tú los dejaste. Luego vuelve a ejecutar `instalar.bat`.
+
+> Si en algún momento borras el acceso directo, vuelve a crearlo con `crear_acceso_directo.bat`. Si el programa no abre, ejecuta `iniciar.bat` para ver el mensaje de error.
 
 ## 2. La pantalla de trabajo
 
@@ -215,6 +229,7 @@ Una barra muestra el avance y puedes cancelar la exportación en cualquier momen
 ## 14. Historial de versiones
 
 ### 0.3 — 10 de diciembre de 2026
+- Paquete descargable para instalarlo en cualquier equipo con Windows.
 - Nueva pestaña **Audio**: reducción de ruido adaptativa, filtro de voz, suavizado de eses, compresor y ecualizador de tres bandas.
 - Botón **Escuchar 10 s con efectos**.
 - Opción **Normalizar el volumen final** (−16 LUFS) al exportar.
