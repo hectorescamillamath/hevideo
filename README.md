@@ -2,11 +2,11 @@
 
 <h1 align="center">HE Video — Manual de uso</h1>
 
-<p align="center">Editor de video y audio de escritorio para Windows · versión 0.4</p>
+<p align="center">Editor de video y audio de escritorio para Windows · versión 0.4.1</p>
 
 ---
 
-<p align="center"><a href="https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.4.zip"><b>⬇ Descargar HE Video 0.4 para Windows (.zip)</b></a></p>
+<p align="center"><a href="https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.4.1.zip"><b>⬇ Descargar HE Video 0.4.1 para Windows (.zip)</b></a></p>
 
 <p align="center">Gratis · Windows 10 u 11 · requiere Python 3.10 o superior · ver <a href="#1-instalación">instalación</a></p>
 
@@ -46,7 +46,7 @@ Estos pasos sirven para cualquier persona que quiera instalar HE Video en su pro
 - Conexión a internet durante la instalación.
 
 **Pasos**
-1. **Descarga** el archivo [HE-Video-0.4.zip](https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.4.zip).
+1. **Descarga** el archivo [HE-Video-0.4.1.zip](https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.4.1.zip).
 2. **Desbloquéalo** antes de descomprimirlo: clic derecho sobre el archivo → *Propiedades* → marca **«Desbloquear»** → *Aceptar*. Así Windows no bloqueará los archivos del programa.
 3. **Descomprímelo** en una carpeta fija, por ejemplo `C:\Programas` o `Documentos` (no lo dejes dentro del .zip). Queda la carpeta **`EditorVideo`**.
 4. Entra en esa carpeta y haz doble clic en **`instalar.bat`**. Este archivo instala las librerías que necesita el programa, revisa FFmpeg y crea el acceso directo **HE Video** en el escritorio y en el menú Inicio. Si Windows muestra «Windows protegió su PC», pulsa *Más información* → *Ejecutar de todas formas*.
@@ -64,6 +64,12 @@ Estos pasos sirven para cualquier persona que quiera instalar HE Video en su pro
 | **Vista previa** (centro) | Muestra el resultado combinando todas las pistas. Debajo están los controles de reproducción, el formato del lienzo y el tiempo. |
 | **Propiedades del clip** (derecha) | Cuatro pestañas, **Clip**, **Audio**, **Transformar** y **Máscara**, para el clip seleccionado. |
 | **Línea de tiempo** (abajo) | Pistas de video y de audio con sus clips, la regla de tiempo y el cabezal (línea roja). |
+
+**Ajustar el espacio:**
+- **Agrandar la línea de tiempo:** arrastra hacia arriba la **barra gris** que la separa de la vista previa, o pulsa **⬍ Ampliar** (`Ctrl+L`) para darle casi toda la ventana; vuelve a pulsarlo para restaurar.
+- **Pistas más altas o más bajas:** control **Alto de pistas**, `Alt` + rueda del ratón sobre la línea de tiempo, o `Ctrl+Shift+↑ / ↓`.
+- Los bordes entre la biblioteca, la vista previa y las propiedades también se arrastran.
+- HE Video **recuerda** la distribución y el alto de las pistas la próxima vez que lo abras. *Ver → Restablecer la distribución* vuelve a la original.
 
 ## 3. Importar y añadir medios
 
@@ -240,6 +246,9 @@ Una barra muestra el avance y puedes cancelar la exportación en cualquier momen
 | Ctrl+O | Abrir proyecto |
 | Ctrl+E | Exportar |
 | Ctrl + rueda del ratón | Zoom en la línea de tiempo |
+| Ctrl+L | Ampliar / restaurar la línea de tiempo |
+| Ctrl+Shift+↑ / ↓ | Pistas más altas / más bajas |
+| Alt + rueda del ratón | Alto de las pistas |
 | F1 | Abrir este manual |
 
 ## 13. Solución de problemas
@@ -255,6 +264,11 @@ Una barra muestra el avance y puedes cancelar la exportación en cualquier momen
 | El croma deja bordes verdes | Sube la *Tolerancia* poco a poco y luego la *Suavidad del borde*. |
 
 ## 14. Historial de versiones
+
+### 0.4.1 — 12 de diciembre de 2026
+- La línea de tiempo se puede agrandar: barra divisoria visible, botón **⬍ Ampliar** (`Ctrl+L`) y menú **Ver**.
+- **Alto de pistas** ajustable (control, `Alt` + rueda o `Ctrl+Shift+↑/↓`).
+- El programa recuerda la distribución de la ventana y el alto de las pistas.
 
 ### 0.4 — 12 de diciembre de 2026
 - **⇄ Fundido cruzado** explícito (`Ctrl+T`): superpone el clip siguiente, lo pasa a la pista de encima y ajusta los fundidos de imagen y sonido automáticamente.
