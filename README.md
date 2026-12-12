@@ -2,11 +2,11 @@
 
 <h1 align="center">HE Video — Manual de uso</h1>
 
-<p align="center">Editor de video y audio de escritorio para Windows · versión 0.3</p>
+<p align="center">Editor de video y audio de escritorio para Windows · versión 0.4</p>
 
 ---
 
-<p align="center"><a href="https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.3.zip"><b>⬇ Descargar HE Video 0.3 para Windows (.zip)</b></a></p>
+<p align="center"><a href="https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.4.zip"><b>⬇ Descargar HE Video 0.4 para Windows (.zip)</b></a></p>
 
 <p align="center">Gratis · Windows 10 u 11 · requiere Python 3.10 o superior · ver <a href="#1-instalación">instalación</a></p>
 
@@ -22,7 +22,7 @@ HE Video es un editor de video y audio propio. Se organiza como los editores pro
 2. [La pantalla de trabajo](#2-la-pantalla-de-trabajo)
 3. [Importar y añadir medios](#3-importar-y-añadir-medios)
 4. [Pistas](#4-pistas)
-5. [Editar clips](#5-editar-clips)
+5. [Editar clips](#5-editar-clips) · [Transiciones y fundido cruzado](#transiciones-y-fundido-cruzado)
 6. [Audio](#6-audio)
 7. [Transformar: posición, escala y opacidad](#7-transformar-posición-escala-y-opacidad)
 8. [Máscaras](#8-máscaras)
@@ -46,7 +46,7 @@ Estos pasos sirven para cualquier persona que quiera instalar HE Video en su pro
 - Conexión a internet durante la instalación.
 
 **Pasos**
-1. **Descarga** el archivo [HE-Video-0.3.zip](https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.3.zip).
+1. **Descarga** el archivo [HE-Video-0.4.zip](https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.4.zip).
 2. **Desbloquéalo** antes de descomprimirlo: clic derecho sobre el archivo → *Propiedades* → marca **«Desbloquear»** → *Aceptar*. Así Windows no bloqueará los archivos del programa.
 3. **Descomprímelo** en una carpeta fija, por ejemplo `C:\Programas` o `Documentos` (no lo dejes dentro del .zip). Queda la carpeta **`EditorVideo`**.
 4. Entra en esa carpeta y haz doble clic en **`instalar.bat`**. Este archivo instala las librerías que necesita el programa, revisa FFmpeg y crea el acceso directo **HE Video** en el escritorio y en el menú Inicio. Si Windows muestra «Windows protegió su PC», pulsa *Más información* → *Ejecutar de todas formas*.
@@ -103,7 +103,33 @@ Estos pasos sirven para cualquier persona que quiera instalar HE Video en su pro
 
 En la pestaña **Clip** también puedes escribir la *Posición en la línea* exacta, en segundos.
 
-**Fundidos:** *Fundido de entrada* y *Fundido de salida* (en segundos). En un clip de video la imagen aparece o desaparece gradualmente y el sonido sube o baja; en un clip de audio solo cambia el sonido. En la línea de tiempo se ven como líneas diagonales sobre el clip.
+### Transiciones y fundido cruzado
+
+Cada clip tiene una transición de **entrada** y una de **salida**, en la pestaña **Clip** → *Transiciones*:
+
+- **Duración** (segundos): cuánto tarda el clip en aparecer o desaparecer. El sonido siempre sube o baja durante ese tiempo.
+- **Efecto** (solo clips de video): cómo se ve la imagen mientras tanto.
+- **Curva del sonido:** *Suave · igual potencia* (recomendada, el volumen se percibe parejo) o *Lineal*.
+
+| Efecto | Entrada | Salida |
+|---|---|---|
+| **Fundido** | Aparece poco a poco (desde negro o desde lo que haya debajo). | Se desvanece. |
+| **Solo sonido** | La imagen aparece de golpe; solo sube el volumen. | La imagen se corta; solo baja el volumen. |
+| **Deslizar** (izquierda, derecha, arriba, abajo) | Entra deslizándose desde ese lado. | Sale por ese lado. |
+| **Barrido** (4 direcciones) | Se descubre con un borde que avanza. | Se tapa con un borde que avanza. |
+| **Círculo** | Un círculo que se abre desde el centro. | Un círculo que se cierra. |
+
+En la línea de tiempo las transiciones se ven como diagonales sobre el clip; la marca ✦ indica un efecto distinto del fundido.
+
+**⇄ Fundido cruzado** (`Ctrl+T`, botón de la barra o menú *Transiciones*): un clip se apaga mientras el siguiente aparece, en imagen y sonido.
+
+1. Selecciona el **primer** clip (el que se va a apagar).
+2. Pulsa **⇄ Fundido cruzado** y elige la duración, el efecto de imagen (disolver, deslizar, barrido o círculo) y la curva del sonido.
+3. HE Video adelanta el segundo clip para que se superpongan, lo pasa a la pista de encima (o crea una), cierra el hueco que deja en su pista y ajusta los dos fundidos.
+
+Funciona igual con dos clips de **audio** (por ejemplo, para cruzar dos músicas). Todo se puede deshacer con `Ctrl+Z` y ajustar después en la pestaña **Clip**.
+
+**Atajos del menú Transiciones:** *Aparecer desde negro (1 s)*, *Desvanecer a negro (1 s)*, *Subir el sonido al inicio (1 s)*, *Bajar el sonido al final (2 s)* y *Quitar las transiciones del clip*.
 
 ## 6. Audio
 
@@ -207,6 +233,7 @@ Una barra muestra el avance y puedes cancelar la exportación en cualquier momen
 | Supr | Eliminar clip |
 | Shift+Supr | Eliminar y cerrar hueco |
 | Ctrl+D | Duplicar clip |
+| Ctrl+T | Fundido cruzado con el clip siguiente |
 | Ctrl+Z / Ctrl+Y | Deshacer / rehacer |
 | Ctrl+I | Importar |
 | Ctrl+S / Ctrl+Shift+S | Guardar / guardar como |
@@ -224,9 +251,17 @@ Una barra muestra el avance y puedes cancelar la exportación en cualquier momen
 | El ícono del escritorio no abre nada | Ejecuta `iniciar.bat` para ver el mensaje de error y vuelve a crear el acceso directo con `crear_acceso_directo.bat`. |
 | La vista previa va lenta con muchas capas | Es normal con 3 o más videos a la vez; la exportación no se ve afectada. Oculta temporalmente (👁) las pistas que no estés revisando. |
 | La voz suena «cortada» al final de las frases | Baja la *Reducción de ruido* o desactiva el compresor. |
+| El fundido cruzado deja un hueco o un tramo con los dos a todo volumen | La superposición y los fundidos deben durar lo mismo; vuelve a aplicar **⇄ Fundido cruzado**, que los ajusta solos. |
 | El croma deja bordes verdes | Sube la *Tolerancia* poco a poco y luego la *Suavidad del borde*. |
 
 ## 14. Historial de versiones
+
+### 0.4 — 12 de diciembre de 2026
+- **⇄ Fundido cruzado** explícito (`Ctrl+T`): superpone el clip siguiente, lo pasa a la pista de encima y ajusta los fundidos de imagen y sonido automáticamente.
+- **Efectos de transición** de entrada y de salida: fundido, solo sonido, deslizar (4 direcciones), barrido (4 direcciones) y círculo, iguales en la vista previa y al exportar.
+- **Curva del sonido** suave (igual potencia) o lineal.
+- La vista previa ahora también sube y baja el volumen en los fundidos.
+- Menú **Transiciones** con atajos para aparecer desde negro, desvanecer a negro y subir o bajar el sonido.
 
 ### 0.3 — 10 de diciembre de 2026
 - Paquete descargable para instalarlo en cualquier equipo con Windows.
